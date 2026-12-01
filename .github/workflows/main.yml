@@ -1,26 +1,38 @@
-name: Gold Arrow Bot CI
+name: Gold Arrow Telegram Bot
 
-on:push:
-    branches: [ "main" ]
-  pull_request:
-    branches: [ "main" ]
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '0 */6 * * *'
+
+concurrency:
+  group: gold-arrow-bot
+  cancel-in-progress: true
 
 jobs:
-  build:
+  run-bot:
     runs-on: ubuntu-latest
+    timeout-minutes: 358
 
     steps:
-    - uses: actions/checkout@v3
+      - name: Checkout
+        uses: actions/checkout@v4
 
-    - name: Use Node.js
-      uses: actions/setup-node@v3
-      with:
-        node-version: '18.x'
-        cache: 'npm'
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
 
-    - name: Install dependencies
-      run: npm install
+      - name: Install dependencies
+        run: npm install
 
-    # التأكد من صحة كود الجافا سكريبت
-    - name: Check Syntax
-      run: node --check index.js
+      - name: Check syntax
+        run: node --check index.js
+
+      - name: Start bot
+        run: npm start
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
