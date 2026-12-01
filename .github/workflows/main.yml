@@ -1,7 +1,7 @@
 name: Gold Arrow Bot CI
 
-on:
-  push:    branches: [ "main" ] # سيتم التشغيل عند الرفع على فرع main
+on:push:
+    branches: [ "main" ]
   pull_request:
     branches: [ "main" ]
 
@@ -21,6 +21,6 @@ jobs:
     - name: Install dependencies
       run: npm install
 
-    # هذه الخطوة للتأكد من أن الكود لا يحتوي على أخطاء برمجية
+    # التأكد من صحة كود الجافا سكريبت
     - name: Check Syntax
-      run: node --check index.js 
+      run: node --check index.js
